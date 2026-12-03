@@ -7,7 +7,7 @@ import monogram from "@/assets/ae/cover-monogram.jpg";
 import coverPhoto from "@/assets/ae/cover-photo.jpg";
 import books from "@/assets/ae/universe-books.jpg";
 import portrait from "@/assets/ae/behind-portrait.jpg";
-import magazines from "@/assets/ae/world-magazines.jpg";
+import magazines from "@/assets/ae/world-magazines.png";
 import approach1 from "@/assets/ae/approach-1.jpg";
 import approach2 from "@/assets/ae/approach-2.jpg";
 import approach3 from "@/assets/ae/approach-3.jpg";
@@ -162,28 +162,34 @@ const WAYS = [
 
 function EditorialWorld() {
   return (
-    <div className="flex flex-col">
-      <div className="flex items-end justify-between gap-8 px-6 pt-14 sm:px-14">
-        <div>
-          <Kicker n="04">Our editorial world</Kicker>
-          <Headline>
-            Five ways to
-            <br />
-            look at fashion.
-          </Headline>
-        </div>
-        <img
-          src={magazines}
-          alt="A stack of fashion magazines"
-          className="hidden w-[30%] max-w-sm md:block"
-        />
+    <div className="relative flex flex-col overflow-hidden lg:min-h-screen">
+      {/* Stack of magazines runs behind the black band, as on the Canva slide. */}
+      <img
+        src={magazines}
+        alt="A stack of fashion magazines"
+        className="pointer-events-none absolute bottom-0 right-[3%] hidden h-[88%] w-auto max-w-[34%] object-contain object-bottom md:block"
+      />
+      <div className="relative px-6 pt-14 sm:px-14 md:max-w-[66%] lg:pt-20">
+        <Kicker n="04">Our editorial world</Kicker>
+        <Headline>
+          Five ways to
+          <br />
+          look at fashion.
+        </Headline>
       </div>
-      <ul className="mt-10 grid gap-8 bg-black px-6 py-10 text-[#f4f1ea] sm:grid-cols-2 sm:px-14 xl:grid-cols-5">
+      <ul className="relative z-10 mb-0 mt-12 grid bg-black text-[#f4f1ea] sm:grid-cols-2 md:mb-[14vh] lg:mt-auto xl:grid-cols-5 xl:divide-x xl:divide-white/15">
         {WAYS.map((w) => (
-          <li key={w.n} className={w.pink ? "text-[#f9c6d8]" : undefined}>
+          <li
+            key={w.n}
+            className={`px-6 py-8 sm:px-10 xl:px-5 xl:py-12 2xl:px-8 ${w.pink ? "text-[#f9c6d8]" : ""}`}
+          >
             <span className="text-sm font-extrabold">{w.n}</span>
-            <h3 className="text-4xl font-black uppercase tracking-[-0.04em]">{w.name}</h3>
-            <p className="mt-3 text-sm font-extrabold uppercase leading-tight">{w.text}</p>
+            <h3 className="mt-1 text-[clamp(2rem,4.5vw,3.2rem)] xl:text-[clamp(1.6rem,1.75vw,2.8rem)] font-black uppercase leading-none tracking-[-0.045em]">
+              {w.name}
+            </h3>
+            <p className="mt-4 max-w-[22ch] text-[13px] font-extrabold uppercase leading-snug tracking-[0.01em]">
+              {w.text}
+            </p>
           </li>
         ))}
       </ul>
