@@ -9,7 +9,7 @@ import { useIsMobile } from "@/hooks/use-mobile";
 export const Route = createFileRoute("/")({
   head: () => ({
     meta: [
-      { title: "Angelina Editions — an independent editorial project" },
+      { title: "Angelina Editions" },
       {
         name: "description",
         content:
